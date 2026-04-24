@@ -1,25 +1,15 @@
 <?php
-require_once '../../backend/controllers/AdminController.php';
-
+/**
+ * Admin Dashboard View — orders list.
+ * POST and logout are handled by index.php before this file is included.
+ */
 $adminController = new AdminController();
-
-// Handle logout (action comes through the URL, before require_admin blocks it)
-if (isset($_GET['action']) && $_GET['action'] === 'logout') {
-    $adminController->logout();
-}
-
-// Handle POST for updating status
-if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['order_id'])) {
-    $adminController->updateOrderStatus();
-}
-
-$data = $adminController->dashboard();
-
-$orders = $data['orders'];
-$totalPages = $data['totalPages'];
+$data        = $adminController->dashboard();
+$orders      = $data['orders'];
+$totalPages  = $data['totalPages'];
 $currentPage = $data['currentPage'];
-$search = $data['search'];
-$flash = $data['flash'];
+$search      = $data['search'];
+$flash       = $data['flash'];
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -27,7 +17,7 @@ $flash = $data['flash'];
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Admin Dashboard - Online Book Store</title>
-    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="<?php echo APP_URL; ?>/css/style.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
 </head>
 <body>
@@ -116,6 +106,6 @@ $flash = $data['flash'];
         <?php endif; ?>
     </main>
 
-    <script src="../js/script.js"></script>
+    <script src="<?php echo APP_URL; ?>/js/script.js"></script>
 </body>
 </html>

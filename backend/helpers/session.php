@@ -6,6 +6,10 @@
 
 require_once __DIR__ . '/../config/config.php';
 
+// ─── Rate-Limit Constants ─────────────────────────────────────────────────────
+define('LOGIN_MAX_ATTEMPTS', 5);          // max failures before lockout
+define('LOGIN_LOCKOUT_SECONDS', 900);     // 15-minute lockout window
+
 /**
  * Start a secure session (call once at the top of every page).
  */
@@ -58,14 +62,42 @@ function require_admin(): void
 /**
  * Validate credentials and log the admin in.
  * Returns true on success, false on bad credentials.
+ * Enforces a lockout after LOGIN_MAX_ATTEMPTS failures.
  */
 function admin_login(string $username, string $password): bool
 {
+    session_boot();
+
+    // ── Check lockout ────────────────────────────────────────────────────────
+    $attempts  = $_SESSION['_login_attempts']  ?? 0;
+    $lockedAt  = $_SESSION['_login_locked_at'] ?? 0;
+
+    if ($attempts >= LOGIN_MAX_ATTEMPTS) {
+        $secondsLeft = LOGIN_LOCKOUT_SECONDS - (time() - $lockedAt);
+        if ($secondsLeft > 0) {
+            // Still locked — tell the caller how long remains via flash.
+            $minutes = (int)ceil($secondsLeft / 60);
+            flash_set('error', "Too many failed attempts. Try again in {$minutes} minute(s).");
+            return false;
+        }
+        // Lockout expired — reset counters.
+        unset($_SESSION['_login_attempts'], $_SESSION['_login_locked_at']);
+    }
+
+    // ── Verify credentials ───────────────────────────────────────────────────
     if ($username === ADMIN_USERNAME && password_verify($password, ADMIN_PASSWORD_HASH)) {
+        // Success: clear failure counters and start authenticated session.
+        unset($_SESSION['_login_attempts'], $_SESSION['_login_locked_at']);
         session_regenerate_id(true);
         $_SESSION['admin_logged_in'] = true;
         $_SESSION['last_activity']   = time();
         return true;
+    }
+
+    // ── Record failure ───────────────────────────────────────────────────────
+    $_SESSION['_login_attempts'] = ($attempts + 1);
+    if ($_SESSION['_login_attempts'] >= LOGIN_MAX_ATTEMPTS) {
+        $_SESSION['_login_locked_at'] = time();
     }
     return false;
 }

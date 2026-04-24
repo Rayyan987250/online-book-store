@@ -1,29 +1,18 @@
 <?php
-require_once '../../backend/controllers/CartController.php';
-require_once '../../backend/models/Cart.php';
-
+/**
+ * Cart View
+ * Data is provided by index.php, which already ran the CartController action.
+ * This file only renders HTML.
+ */
 $cartController = new CartController();
-
-// Handle actions
-if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    $action = $_GET['action'] ?? '';
-    if ($action === 'add') {
-        $cartController->add();
-    } elseif ($action === 'update') {
-        $cartController->update();
-    } elseif ($action === 'remove') {
-        $cartController->remove();
-    }
-}
-
 $data = $cartController->index();
 
-$items = $data['items'];
-$total = $data['total'];
-$flash = $data['flash'];
+$items     = $data['items'];
+$total     = $data['total'];
+$flash     = $data['flash'];
 
-// Get cart count for header
-$cart = new Cart();
+// Cart count for header badge
+$cart      = new Cart();
 $cartCount = $cart->itemCount();
 ?>
 <!DOCTYPE html>
@@ -32,7 +21,7 @@ $cartCount = $cart->itemCount();
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Shopping Cart - Online Book Store</title>
-    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="<?php echo APP_URL; ?>/css/style.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
 </head>
 <body>
@@ -77,7 +66,7 @@ $cartCount = $cart->itemCount();
             <section class="cart-items">
                 <?php foreach ($items as $item): ?>
                     <div class="cart-item">
-                        <img src="<?php echo $item['image'] ? htmlspecialchars(UPLOAD_URL . $item['image']) : '../images/placeholder.svg'; ?>" 
+                        <img src="<?php echo $item['image'] ? htmlspecialchars(UPLOAD_URL . $item['image']) : APP_URL . '/images/placeholder.svg'; ?>" 
                              alt="<?php echo htmlspecialchars($item['title']); ?>"
                              loading="lazy">
                         <div class="item-info">
@@ -108,6 +97,6 @@ $cartCount = $cart->itemCount();
         <?php endif; ?>
     </main>
 
-    <script src="../js/script.js"></script>
+    <script src="<?php echo APP_URL; ?>/js/script.js"></script>
 </body>
 </html>

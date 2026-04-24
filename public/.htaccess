@@ -5,6 +5,9 @@
 <IfModule mod_rewrite.c>
     RewriteEngine On
     
+    # Allow direct access to static asset directories
+    RewriteRule ^(css|js|images|uploads)/ - [L]
+    
     # Redirect all requests to index.php (if file doesn't exist)
     RewriteCond %{REQUEST_FILENAME} !-f
     RewriteCond %{REQUEST_FILENAME} !-d

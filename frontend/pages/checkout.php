@@ -1,14 +1,10 @@
 <?php
-require_once '../../backend/controllers/OrderController.php';
-require_once '../../backend/models/Cart.php';
-
+/**
+ * Checkout View.
+ * POST /checkout is dispatched by index.php before this file is included.
+ * This file only renders the form.
+ */
 $orderController = new OrderController();
-
-// Handle POST for placing order
-if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    $orderController->placeOrder();
-}
-
 $data = $orderController->checkout();
 
 $items = $data['items'];
@@ -17,13 +13,12 @@ $flash = $data['flash'];
 $error = $data['error'] ?? null;
 
 // Restore previously submitted values after a validation redirect.
-$savedValues    = $_SESSION['form_values'] ?? [];
+$savedValues  = $_SESSION['form_values'] ?? [];
 unset($_SESSION['form_values']);
 $savedName    = htmlspecialchars($savedValues['customerName'] ?? '');
 $savedAddress = htmlspecialchars($savedValues['address']      ?? '');
 
-// Get cart count for header
-$cart = new Cart();
+$cart      = new Cart();
 $cartCount = $cart->itemCount();
 ?>
 <!DOCTYPE html>
@@ -32,7 +27,7 @@ $cartCount = $cart->itemCount();
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Checkout - Online Book Store</title>
-    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="<?php echo APP_URL; ?>/css/style.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
 </head>
 <body>
@@ -104,6 +99,6 @@ $cartCount = $cart->itemCount();
         <?php endif; ?>
     </main>
 
-    <script src="../js/script.js"></script>
+    <script src="<?php echo APP_URL; ?>/js/script.js"></script>
 </body>
 </html>

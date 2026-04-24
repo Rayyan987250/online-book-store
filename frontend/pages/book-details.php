@@ -1,16 +1,15 @@
 <?php
-require_once '../../backend/controllers/BookController.php';
-require_once '../../backend/models/Cart.php';
-
+/**
+ * Book Details View.
+ * Classes auto-loaded by index.php.
+ */
 $bookController = new BookController();
-$data = $bookController->show();
-
-$book = $data['book'];
+$data  = $bookController->show();
+$book  = $data['book'];
 $flash = $data['flash'];
 $error = $data['error'] ?? null;
 
-// Get cart count for header
-$cart = new Cart();
+$cart      = new Cart();
 $cartCount = $cart->itemCount();
 ?>
 <!DOCTYPE html>
@@ -19,7 +18,7 @@ $cartCount = $cart->itemCount();
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title><?php echo $book ? htmlspecialchars($book['title']) : 'Book Not Found'; ?> - Online Book Store</title>
-    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="<?php echo APP_URL; ?>/css/style.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
 </head>
 <body>
@@ -59,7 +58,7 @@ $cartCount = $cart->itemCount();
             </div>
         <?php elseif ($book): ?>
             <section class="book-detail">
-                <img src="<?php echo $book['image'] ? htmlspecialchars(UPLOAD_URL . $book['image']) : '../images/placeholder.svg'; ?>" 
+                <img src="<?php echo $book['image'] ? htmlspecialchars(UPLOAD_URL . $book['image']) : APP_URL . '/images/placeholder.svg'; ?>" 
                      alt="<?php echo htmlspecialchars($book['title']); ?>"
                      loading="lazy">
                 <div class="book-info">
@@ -81,6 +80,6 @@ $cartCount = $cart->itemCount();
         <?php endif; ?>
     </main>
 
-    <script src="../js/script.js"></script>
+    <script src="<?php echo APP_URL; ?>/js/script.js"></script>
 </body>
 </html>

@@ -1,23 +1,15 @@
 <?php
-require_once '../../backend/controllers/AdminController.php';
-
+/**
+ * Manage Books View.
+ * Book deletion POST is handled by index.php before this file is included.
+ */
 $adminController = new AdminController();
-
-// Handle POST actions
-if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    $action = $_GET['action'] ?? '';
-    if ($action === 'delete') {
-        $adminController->deleteBook();
-    }
-}
-
-$data = $adminController->manageBooks();
-
-$books = $data['books'];
-$totalPages = $data['totalPages'];
+$data        = $adminController->manageBooks();
+$books       = $data['books'];
+$totalPages  = $data['totalPages'];
 $currentPage = $data['currentPage'];
-$search = $data['search'];
-$flash = $data['flash'];
+$search      = $data['search'];
+$flash       = $data['flash'];
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -25,7 +17,7 @@ $flash = $data['flash'];
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Manage Books - Admin</title>
-    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="<?php echo APP_URL; ?>/css/style.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
 </head>
 <body>
@@ -83,7 +75,7 @@ $flash = $data['flash'];
                         <tr>
                             <td><?php echo htmlspecialchars($book['id']); ?></td>
                             <td>
-                                <img src="<?php echo $book['image'] ? htmlspecialchars(UPLOAD_URL . $book['image']) : '../images/placeholder.svg'; ?>" 
+                                <img src="<?php echo $book['image'] ? htmlspecialchars(UPLOAD_URL . $book['image']) : APP_URL . '/images/placeholder.svg'; ?>" 
                                      alt="<?php echo htmlspecialchars($book['title']); ?>" 
                                      class="book-thumbnail">
                             </td>
@@ -119,6 +111,6 @@ $flash = $data['flash'];
         <?php endif; ?>
     </main>
 
-    <script src="../js/script.js"></script>
+    <script src="<?php echo APP_URL; ?>/js/script.js"></script>
 </body>
 </html>

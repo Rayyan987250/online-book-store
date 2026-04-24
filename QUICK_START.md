@@ -46,17 +46,41 @@ define('APP_URL',     'http://localhost/online-book-store/public');
 chmod 755 public/uploads
 ```
 
-### 4. Start Using! (1 minute)
+### 4. Start the Server
+
+#### Option A — PHP Built-in Server (no Apache needed)
+
+```bash
+# From the project root:
+php -S localhost:8000 -t public public/router.php
+```
+
+Then open: `http://localhost:8000`
+
+#### Option B — Apache / XAMPP
+
+Place (or symlink) the project inside your Apache `htdocs` folder so it is
+accessible at `http://localhost/online-book-store/`, then make sure:
+- `mod_rewrite` is enabled
+- `AllowOverride All` is set for the project directory
+
+Open: `http://localhost/online-book-store/public`
+
+> **Note:** `APP_URL` is now auto-detected from the request, so no manual
+> editing of `config.php` is needed for the URL — only the database credentials
+> need to be updated.
+
+---
 
 #### Customer Site
-Open: `http://localhost/online-book-store/public`
+Open the base URL shown above.
 
 - Browse books
 - Add to cart
 - Checkout
 
 #### Admin Panel
-Open: `http://localhost/online-book-store/public?page=admin-login`
+Append `?page=admin-login` to the base URL.
 
 **Default Login:**
 - Username: `admin`

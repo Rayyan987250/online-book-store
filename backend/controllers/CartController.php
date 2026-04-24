@@ -8,14 +8,8 @@
  *   - Remove item
  *
  * All POST actions verify the CSRF token and redirect back with flash messages.
+ * All dependencies are auto-loaded by index.php.
  */
-
-require_once __DIR__ . '/../config/config.php';
-require_once __DIR__ . '/../models/Book.php';
-require_once __DIR__ . '/../models/Cart.php';
-require_once __DIR__ . '/../helpers/session.php';
-require_once __DIR__ . '/../helpers/validator.php';
-require_once __DIR__ . '/../helpers/sanitizer.php';
 
 class CartController
 {

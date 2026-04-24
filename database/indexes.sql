@@ -7,33 +7,33 @@ USE online_book_store;
 -- ─── Books Table Indexes ──────────────────────────────────────────────────────
 
 -- Speed up search queries by title and author
-CREATE INDEX idx_books_title ON books(title);
-CREATE INDEX idx_books_author ON books(author);
+CREATE INDEX IF NOT EXISTS idx_books_title ON books(title);
+CREATE INDEX IF NOT EXISTS idx_books_author ON books(author);
 
 -- Speed up sorting by creation date (used in homepage)
-CREATE INDEX idx_books_created_at ON books(created_at DESC);
+CREATE INDEX IF NOT EXISTS idx_books_created_at ON books(created_at DESC);
 
 -- Composite index for search + sort operations
-CREATE INDEX idx_books_search ON books(title, author, created_at DESC);
+CREATE INDEX IF NOT EXISTS idx_books_search ON books(title, author, created_at DESC);
 
 -- ─── Orders Table Indexes ─────────────────────────────────────────────────────
 
 -- Speed up admin dashboard queries
-CREATE INDEX idx_orders_status ON orders(status);
-CREATE INDEX idx_orders_date ON orders(order_date DESC);
+CREATE INDEX IF NOT EXISTS idx_orders_status ON orders(status);
+CREATE INDEX IF NOT EXISTS idx_orders_date ON orders(order_date DESC);
 
 -- Speed up customer name search in admin panel
-CREATE INDEX idx_orders_customer ON orders(customer_name);
+CREATE INDEX IF NOT EXISTS idx_orders_customer ON orders(customer_name);
 
 -- Composite index for filtered + sorted queries
-CREATE INDEX idx_orders_status_date ON orders(status, order_date DESC);
+CREATE INDEX IF NOT EXISTS idx_orders_status_date ON orders(status, order_date DESC);
 
 -- ─── Order Items Table Indexes ────────────────────────────────────────────────
 
 -- Foreign key indexes (already exist via constraints, but explicit for clarity)
 -- These speed up JOIN operations
-CREATE INDEX idx_order_items_order_id ON order_items(order_id);
-CREATE INDEX idx_order_items_book_id ON order_items(book_id);
+CREATE INDEX IF NOT EXISTS idx_order_items_order_id ON order_items(order_id);
+CREATE INDEX IF NOT EXISTS idx_order_items_book_id ON order_items(book_id);
 
 -- ─── Performance Notes ────────────────────────────────────────────────────────
 -- 

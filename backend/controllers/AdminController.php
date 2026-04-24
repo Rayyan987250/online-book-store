@@ -2,14 +2,8 @@
 /**
  * AdminController
  * Handles admin operations: login, dashboard, order management, book management.
+ * All dependencies are auto-loaded by index.php.
  */
-
-require_once __DIR__ . '/../config/config.php';
-require_once __DIR__ . '/../models/Order.php';
-require_once __DIR__ . '/../models/Book.php';
-require_once __DIR__ . '/../helpers/session.php';
-require_once __DIR__ . '/../helpers/validator.php';
-require_once __DIR__ . '/../helpers/sanitizer.php';
 
 class AdminController
 {
@@ -162,15 +156,29 @@ class AdminController
 
     /**
      * Delete a book.
+     * Handles the FK RESTRICT case gracefully — a book cannot be deleted
+     * while it is referenced by an existing order (MySQL error 1451).
      */
     public function deleteBook(): void
     {
         csrf_verify();
 
         $bookId = (int)($_POST['book_id'] ?? 0);
-        $imagePath = $this->bookModel->delete($bookId);
 
-        // Delete the image file if it exists
+        try {
+            $imagePath = $this->bookModel->delete($bookId);
+        } catch (PDOException $e) {
+            // MySQL error 23000 = integrity constraint violation (FK RESTRICT).
+            if ($e->getCode() === '23000') {
+                flash_set('error', 'This book cannot be deleted because it is part of an existing order. Update the book details instead.');
+            } else {
+                error_log('[AdminController] Unexpected error deleting book #' . $bookId . ': ' . $e->getMessage());
+                flash_set('error', 'An unexpected error occurred. Please try again.');
+            }
+            redirect(APP_URL . '?page=manage-books');
+        }
+
+        // Delete the cover image file from disk (only reached when DB delete succeeded).
         if ($imagePath && file_exists(UPLOAD_PATH . $imagePath)) {
             unlink(UPLOAD_PATH . $imagePath);
         }

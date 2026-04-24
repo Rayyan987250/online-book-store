@@ -2,6 +2,61 @@
 
 A modern, responsive e-commerce platform for selling books online. Built with PHP, MySQL, and vanilla JavaScript.
 
+## 🚀 Quick Start (5 Minutes)
+
+### 1. Install Requirements
+- PHP 8.0+ (check: `php -v`)
+- MySQL 8.0+ or **Laragon** (recommended) or XAMPP
+- Web browser
+
+**Using Laragon?** See **[LARAGON_SETUP.md](LARAGON_SETUP.md)** for Laragon-specific instructions!
+
+### 2. Setup Database
+```bash
+# Create database and import schema
+mysql -u root -p < database/schema.sql
+mysql -u root -p < database/indexes.sql
+
+# Optional: Add sample books
+mysql -u root -p online_book_store < database/sample-data.sql
+```
+
+### 3. Configure (if needed)
+Edit `backend/config/config.php` if your MySQL password is not empty:
+```php
+define('DB_PASS', 'your_password');  // Change this line
+```
+
+### 4. Test Connection
+```bash
+php test-connection.php
+```
+
+### 5. Start Server
+```bash
+# Windows: Double-click start-server.bat
+# Or run manually:
+php -S localhost:8000 -t public public/router.php
+```
+
+### 6. Open Browser
+- **Homepage**: http://localhost:8000
+- **Admin Login**: http://localhost:8000?page=admin-login
+  - Username: `admin`
+  - Password: `password`
+
+✅ **Done!** You should see the bookstore homepage.
+
+---
+
+## 📖 Documentation
+
+- 📘 **[SETUP_GUIDE.md](SETUP_GUIDE.md)** - Detailed installation guide with troubleshooting
+- 📗 **[CODE_AUDIT_REPORT.md](CODE_AUDIT_REPORT.md)** - Comprehensive code analysis (A+ grade)
+- 📙 **[REFACTORING_SUMMARY.md](REFACTORING_SUMMARY.md)** - Project improvements history
+
+---
+
 ## ✨ Features
 
 ### Customer Features

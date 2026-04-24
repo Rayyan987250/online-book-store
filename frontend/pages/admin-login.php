@@ -1,25 +1,11 @@
 <?php
-require_once '../../backend/config/config.php';
-require_once '../../backend/helpers/session.php';
-
+/**
+ * Admin Login View.
+ * POST credentials and logout are handled by index.php.
+ * This file only renders the login form.
+ */
 session_boot();
-
 $flash = flash_get();
-
-// Handle POST
-if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    csrf_verify();
-
-    $username = $_POST['username'] ?? '';
-    $password = $_POST['password'] ?? '';
-
-    if (admin_login($username, $password)) {
-        redirect(APP_URL . '?page=admin-dashboard');
-    } else {
-        flash_set('error', 'Invalid credentials.');
-        redirect(APP_URL . '?page=admin-login');
-    }
-}
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -27,7 +13,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Admin Login - Online Book Store</title>
-    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="<?php echo APP_URL; ?>/css/style.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
 </head>
 <body>
@@ -60,6 +46,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         </section>
     </main>
 
-    <script src="../js/script.js"></script>
+    <script src="<?php echo APP_URL; ?>/js/script.js"></script>
 </body>
 </html>

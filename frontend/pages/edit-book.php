@@ -1,15 +1,11 @@
 <?php
-require_once '../../backend/controllers/AdminController.php';
-
+/**
+ * Edit Book View.
+ * POST is handled by index.php before this file is included.
+ */
 $adminController = new AdminController();
-
-// Handle POST
-if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    $adminController->updateBook();
-}
-
-$data = $adminController->editBookForm();
-$book = $data['book'];
+$data  = $adminController->editBookForm();
+$book  = $data['book'];
 $flash = $data['flash'];
 ?>
 <!DOCTYPE html>
@@ -18,7 +14,7 @@ $flash = $data['flash'];
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Edit Book - Admin</title>
-    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="<?php echo APP_URL; ?>/css/style.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
 </head>
 <body>
@@ -88,6 +84,6 @@ $flash = $data['flash'];
         </section>
     </main>
 
-    <script src="../js/script.js"></script>
+    <script src="<?php echo APP_URL; ?>/js/script.js"></script>
 </body>
 </html>

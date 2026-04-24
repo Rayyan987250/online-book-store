@@ -1,14 +1,15 @@
 <?php
-require_once '../../backend/controllers/OrderController.php';
-
+/**
+ * Order Confirmation View.
+ * Classes auto-loaded by index.php.
+ */
 $orderController = new OrderController();
-$data = $orderController->confirmation();
-
+$data    = $orderController->confirmation();
 $orderId = $data['orderId'] ?? null;
-$order = $data['order'] ?? null;
-$items = $data['items'] ?? [];
-$error = $data['error'] ?? null;
-$flash = $data['flash'];
+$order   = $data['order']  ?? null;
+$items   = $data['items']  ?? [];
+$error   = $data['error']  ?? null;
+$flash   = $data['flash'];
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -16,7 +17,7 @@ $flash = $data['flash'];
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Order Confirmation - Online Book Store</title>
-    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="<?php echo APP_URL; ?>/css/style.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
 </head>
 <body>
@@ -77,6 +78,6 @@ $flash = $data['flash'];
         <?php endif; ?>
     </main>
 
-    <script src="../js/script.js"></script>
+    <script src="<?php echo APP_URL; ?>/js/script.js"></script>
 </body>
 </html>

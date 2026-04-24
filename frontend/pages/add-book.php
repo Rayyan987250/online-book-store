@@ -1,13 +1,10 @@
 <?php
-require_once '../../backend/controllers/AdminController.php';
-
+/**
+ * Add Book View.
+ * POST is handled by index.php before this file is included.
+ */
 $adminController = new AdminController();
-
-// Handle POST
-if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    $adminController->addBook();
-}
-
+// Ensure admin is authenticated (AdminController constructor calls require_admin)
 $flash = flash_get();
 ?>
 <!DOCTYPE html>
@@ -16,7 +13,7 @@ $flash = flash_get();
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Add Book - Admin</title>
-    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="<?php echo APP_URL; ?>/css/style.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
 </head>
 <body>
@@ -70,6 +67,6 @@ $flash = flash_get();
         </section>
     </main>
 
-    <script src="../js/script.js"></script>
+    <script src="<?php echo APP_URL; ?>/js/script.js"></script>
 </body>
 </html>

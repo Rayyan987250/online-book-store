@@ -4,14 +4,8 @@
  * Handles all customer-facing book interactions:
  *   - Homepage catalog with search + pagination
  *   - Individual book detail page
+ * All dependencies are auto-loaded by index.php.
  */
-
-require_once __DIR__ . '/../config/config.php';
-require_once __DIR__ . '/../config/database.php';
-require_once __DIR__ . '/../models/Book.php';
-require_once __DIR__ . '/../helpers/session.php';
-require_once __DIR__ . '/../helpers/validator.php';
-require_once __DIR__ . '/../helpers/sanitizer.php';
 
 class BookController
 {

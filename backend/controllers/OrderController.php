@@ -2,14 +2,8 @@
 /**
  * OrderController
  * Handles checkout form display and order submission.
+ * All dependencies are auto-loaded by index.php.
  */
-
-require_once __DIR__ . '/../config/config.php';
-require_once __DIR__ . '/../models/Cart.php';
-require_once __DIR__ . '/../models/Order.php';
-require_once __DIR__ . '/../helpers/session.php';
-require_once __DIR__ . '/../helpers/validator.php';
-require_once __DIR__ . '/../helpers/sanitizer.php';
 
 class OrderController
 {
